@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b0b12">
-<title>Ульяна — королева пиццы</title>
+<title>Ульяна — редкий экземпляр</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap');
 :root{--bg:#0b0b12;--panel:#14141f;--muted:#a2a2b5;--white:#f7f5ff;--pink:#ff4fa3;--lime:#c6ff5e;--orange:#ff8a3d;--line:rgba(255,255,255,.1)}
@@ -55,6 +55,19 @@ h2{font:700 clamp(28px,4vw,43px) Unbounded;letter-spacing:-2px;margin:10px 0}.su
 .cal-day.free strong{color:var(--lime)}
 @keyframes dayPop{to{opacity:1;transform:translateY(0) scale(1)}}
 .cal-verdict{margin-top:16px;font-size:13px;color:var(--muted);min-height:20px}
+.love-box{background:linear-gradient(135deg,rgba(255,79,163,.11),rgba(20,20,31,.92) 55%,rgba(255,138,61,.08));border:1px solid rgba(255,79,163,.28);border-radius:24px;padding:clamp(26px,4.5vw,44px);margin-top:24px}
+.love-box p{font-size:15.5px;line-height:1.9;color:#eae7f5;margin:0 0 14px}
+.love-box p:last-child{margin:0;color:var(--pink);font-weight:700}
+.socials-wrap{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:24px}
+.social-link{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 24px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.social-link:hover{transform:translateY(-4px)}
+.social-link.ig:hover{border-color:rgba(255,79,163,.65);box-shadow:0 12px 30px rgba(255,79,163,.18)}
+.social-link.tt:hover{border-color:rgba(198,255,94,.55);box-shadow:0 12px 30px rgba(198,255,94,.12)}
+.social-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.social-link.ig .social-ico{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+.social-link.tt .social-ico{background:#010101;border:1px solid rgba(255,255,255,.18)}
+.social-meta strong{display:block;font-size:15px;margin-bottom:3px}
+.social-meta span{font-size:12px;color:var(--muted)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .testbox{background:linear-gradient(135deg,#2a1915,#141420 60%,#1c2430);border:1px solid #ff8a3d44;border-radius:26px;padding:clamp(25px,5vw,55px);text-align:center;overflow:hidden}
@@ -73,7 +86,7 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
 @keyframes discoBg{0%{background:#ff0055}20%{background:#ff8a3d}40%{background:#ffcc00}60%{background:#00d4ff}80%{background:#aa00ff}100%{background:#00e676}}
 @keyframes shake{0%{transform:translate(2px,1px) rotate(0deg)}25%{transform:translate(-2px,-2px) rotate(-1deg)}50%{transform:translate(-3px,1px) rotate(1deg)}75%{transform:translate(3px,2px) rotate(0deg)}100%{transform:translate(1px,-2px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.cal-day{opacity:1;transform:none}}
-@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:65px 0 35px;min-height:auto}.hero-art{height:340px}.orbit{width:270px;height:270px}.hero-card{width:205px;height:240px;font-size:100px}.grid,.stats{grid-template-columns:1fr 1fr}.jokes{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(4,1fr)}.section-head{display:block}h1{letter-spacing:-3px}}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:65px 0 35px;min-height:auto}.hero-art{height:340px}.orbit{width:270px;height:270px}.hero-card{width:205px;height:240px;font-size:100px}.grid,.stats{grid-template-columns:1fr 1fr}.jokes,.socials-wrap{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(4,1fr)}.section-head{display:block}h1{letter-spacing:-3px}}
 @media(max-width:460px){.grid,.stats{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}.hero-art{height:300px}.sticker{right:-5px}.cal-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -83,26 +96,26 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
 <div class="wrap">
 <nav>
   <a class="logo" href="#home">ULYANA<span>.</span>CLUB</a>
-  <div class="navlinks"><a href="#about">Об Ульяне</a><a href="#calendar">График</a><a href="#jokes">Анекдоты</a><a href="#test">Испытание</a></div>
+  <div class="navlinks"><a href="#about">Об Ульяне</a><a href="#calendar">График</a><a href="#jokes">Анекдоты</a><a href="#socials">Соцсети</a><a href="#test">Испытание</a></div>
   <a class="pill" href="#test">Поймать Ульяну ↗</a>
 </nav>
 <main>
 <header class="hero" id="home">
   <div>
-    <div class="eyebrow">✦ официальный сайт главной занятой персоны</div>
+    <div class="eyebrow">✦ редкий случай, когда не бывает скучно</div>
     <h1>ЭТО<br>ВСЁ <em>УЛЬЯНА.</em></h1>
-    <p class="lead">Работает на пицце так, будто от неё зависит мировая экономика. Стеснительная снаружи, искромётная внутри — и чтобы с ней погулять, нужен отдельный календарь.</p>
-    <div class="actions"><a class="btn" href="#about">Открыть досье</a><a class="btn alt" href="#calendar">Посмотреть выходные →</a></div>
+    <p class="lead">Очень интересный человек, с которым любая пауза превращается в сюжет. Сначала тихо и сдержанно, а потом — точная подача, свой взгляд на вещи и смех до слёз.</p>
+    <div class="actions"><a class="btn" href="#about">Открыть досье</a><a class="btn alt" href="#calendar">Посмотреть график →</a></div>
   </div>
-  <div class="hero-art"><div class="orbit"></div><div class="hero-card">🍕</div><div class="sticker">ПИЦЦА = ЖИЗНЬ</div><div class="sticker two">ВЫХОДНОЙ? СКОРО ★</div></div>
+  <div class="hero-art"><div class="orbit"></div><div class="hero-card">✨</div><div class="sticker">НЕ СКУЧНО</div><div class="sticker two">ОКНО В ГРАФИКЕ? ★</div></div>
 </header>
 
 <section id="about" class="reveal">
-  <div class="section-head"><div><div class="eyebrow">01 / досье</div><h2>Кто такая Ульяна?</h2></div><p class="sub">Попасть в её график сложнее, чем забронировать столик в лучшем ресторане города, но оно того стоит.</p></div>
+  <div class="section-head"><div><div class="eyebrow">01 / досье</div><h2>Кто такая Ульяна?</h2></div><p class="sub">С ней не работает обычный small talk: она замечает детали, умеет поддержать разговор и легко меняет настроение комнаты.</p></div>
   <div class="grid">
-    <article class="card"><div class="emoji">🍕</div><h3>Повелительница пиццы</h3><p>Пицца для неё не просто работа, а стиль жизни, смысл бытия и главный источник новостей.</p></article>
-    <article class="card"><div class="emoji">✨</div><h3>Тихий огонь</h3><p>Сначала скромно улыбнётся и промолчит, а потом выдаст такую шутку, что все лежат от смеха.</p></article>
-    <article class="card"><div class="emoji">📅</div><h3>Миссия «Погулять»</h3><p>Её свободный вечер — редкий природный феномен. Записываться нужно заранее, желательно с напоминанием.</p></article>
+    <article class="card"><div class="emoji">🧠</div><h3>Живой ум и свой угол</h3><p>Умеет увидеть то, мимо чего остальные проходят. С ней интересно обсуждать и ерунду, и вполне серьёзные вещи.</p></article>
+    <article class="card"><div class="emoji">⚡</div><h3>Тихий огонь</h3><p>Снаружи — спокойствие и лёгкий стесняшка-режим, а потом одна фраза — и весь стол уже собирается с пола.</p></article>
+    <article class="card"><div class="emoji">📡</div><h3>Главный радар</h3><p>Характер, наблюдения и редкое умение держать темп — даже когда она просто заглянула на пару минут (иногда с пиццей).</p></article>
   </div>
 </section>
 
@@ -112,11 +125,11 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
       <div class="eyebrow">02 / спецпроект</div>
       <h2>Календарь её выходных</h2>
     </div>
-    <p class="sub">Квантовый график: пока не спросишь, она одновременно на смене, с тряпкой и «вообще-то занята».</p>
+    <p class="sub">Квантовый график: пока не спросишь, она одновременно на смене, в делах и «вообще-то уже расписала неделю».</p>
   </div>
   <div class="cal-box">
     <div class="cal-top">
-      <div class="eyebrow">вероятность погулять: стремится к нулю</div>
+      <div class="eyebrow">вероятность поймать без плана: стремится к нулю</div>
       <button class="cal-reroll" id="calReroll" type="button">Пересчитать реальность 🎲</button>
     </div>
     <div class="cal-grid" id="calGrid"></div>
@@ -125,53 +138,98 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
 </section>
 
 <section id="jokes" class="reveal">
-  <div class="section-head"><div><div class="eyebrow">03 / юмор</div><h2>Анекдоты за Ульяну</h2></div><p class="sub">Основано на реальных сменах и попытках согласовать прогулку.</p></div>
+  <div class="section-head"><div><div class="eyebrow">03 / юмор</div><h2>Анекдоты за Ульяну</h2></div><p class="sub">Основано на реальных вечерах и попытках согласовать прогулку.</p></div>
   <div class="jokes">
-    <article class="joke"><small>АНЕКДОТ № 001</small><p>— Ульяна, пошли гулять!<br>— Сейчас проверю… Так, в этом месяце занято, в следующем — пицца. А вот на следующий вторник в 12:00 — возможно!</p></article>
-    <article class="joke"><small>АНЕКДОТ № 002</small><p>Друзья Ульяны не спрашивают «как дела?». Они сразу спрашивают: «какого числа в календаре твоё следующее окно?»</p></article>
-    <article class="joke"><small>АНЕКДОТ № 003</small><p>Ульяна настолько скромная, что стесняется первой поздороваться… зато потом искрит так, что смеются даже коробки из-под пиццы.</p></article>
-    <article class="joke"><small>АНЕКДОТ № 004</small><p>Если Ульяна сказала «я сегодня отдыхаю», значит, она просто смотрит на пиццу со стороны, а не делает её.</p></article>
+    <article class="joke"><small>АНЕКДОТ № 001</small><p>Правило вечера №1: Ульяне не наливаем. Не потому что жалко, просто потом кто-то гарантированно отхватит по жопе (Вспомним вечер после Алёны, хаха)</p></article>
+    <article class="joke"><small>АНЕКДОТ № 002</small><p>Если хочешь узнать последние новости раньше всех — не открывай чаты, просто напиши Ульяне. Она уже в курсе.</p></article>
+    <article class="joke"><small>АНЕКДОТ № 003</small><p>Спросил у Ульяны, кто с кем замутил. В ответ получил схему, таймлайн и три истории, которых даже сами участники не помнят.</p></article>
+    <article class="joke"><small>АНЕКДОТ № 004</small><p>Ульяна: «Я сегодня тихо, без кипиша». Через полчаса: «Короче, я бы ей ебало разбила (утрированно, но жизненно)»</p></article>
   </div>
 </section>
 
 <section id="achievements" class="reveal">
-  <div class="section-head"><div><div class="eyebrow">04 / статистика</div><h2>Великие цифры</h2></div><p class="sub">Данные приблизительные, любовь к пицце — бесконечная.</p></div>
+  <div class="section-head"><div><div class="eyebrow">04 / статистика</div><h2>Великие цифры</h2></div><p class="sub">Данные приблизительные, но ощущение от общения — вполне реальное</p></div>
   <div class="stats">
-    <div class="stat"><strong>∞</strong><span>Смен на пицце</span></div>
-    <div class="stat"><strong>365</strong><span>Дней нужен отдельный календарь</span></div>
-    <div class="stat"><strong>100%</strong><span>Искромётности после «привет»</span></div>
+    <div class="stat"><strong>∞</strong><span>Тем, на которые она может повернуть разговор</span></div>
+    <div class="stat"><strong>365</strong><span>Дней, когда нужен отдельный календарь</span></div>
+    <div class="stat"><strong>100%</strong><span>Вовлечённости после «ну смотри…»</span></div>
   </div>
 </section>
 
 <section id="quotes" class="reveal">
   <div class="eyebrow">05 / цитатник</div><h2>Мудрость дня</h2>
-  <div class="card" style="margin-top:25px"><div class="quote">«Любовь приходит и уходит, а <span>свежая пицца</span> и мои смены — вечны».</div><p style="color:var(--muted);margin:20px 0 0">— Ульяна. Сказала стеснительно, но с искоркой.</p></div>
+  <div class="card" style="margin-top:25px"><div class="quote">«Мне не нужно громко спорить — достаточно <span>одного взгляда</span> и пары точных слов».</div><p style="color:var(--muted);margin:20px 0 0">— Ульяна. В перерыве между делами и очередной пиццей.</p></div>
+</section>
+
+<section id="note" class="reveal">
+  <div class="eyebrow">06 / немного серьёзно</div>
+  <h2>Если без шуток</h2>
+  <div class="love-box">
+    <p>Я могу сколько угодно подкалывать тебя за график и вечные дела, но правда в том, что ты редкий человек. С тобой по-настоящему интересно, какая-то реально слишком искромётная, что-ли</p>
+    <p>Я знаю, что ты сейчас вся заботах и не хочу давить, просто знай, что я тебя всё равно выловлю на свободный вечер</p>
+  </div>
+</section>
+
+<section id="socials" class="reveal">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">07 / ссылки</div>
+      <h2>Прекрасная дама в сети</h2>
+    </div>
+    <p class="sub">Если не получается поймать вживую, всегда можно заглянуть в соцсети.</p>
+  </div>
+  <div class="socials-wrap">
+    <a class="social-link ig" href="https://www.instagram.com/_.ulya._4067" target="_blank" rel="noopener noreferrer">
+      <div class="social-ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </div>
+      <div class="social-meta">
+        <strong>Instagram</strong>
+        <span>Перейти в профиль →</span>
+      </div>
+    </a>
+    <a class="social-link tt" href="https://www.tiktok.com/@_ulyana_2169" target="_blank" rel="noopener noreferrer">
+      <div class="social-ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </div>
+      <div class="social-meta">
+        <strong>TikTok</strong>
+        <span>Смотреть видео →</span>
+      </div>
+    </a>
+  </div>
 </section>
 
 <section id="test" class="reveal">
   <div class="testbox">
     <div class="eyebrow">финальный уровень / запись на прогулку</div>
     <h2>Поймай свободный день</h2>
-    <p>Докажи, что можешь поймать Ульяну в её плотном графике. У тебя три попытки. Кнопка, как и её выходной, очень любит убегать.</p>
+    <p>Я знаю, что ты занята, но я всё равно жду встречи. Докажи, что сможешь поймать свой выходной в плотном графике — у тебя три попытки.</p>
     <div class="play-area" id="arena"><button id="catch" type="button">ПОЙМАТЬ ВЫХОДНОЙ</button></div>
     <div id="result" aria-live="polite">Попыток: 0 / 3</div>
   </div>
 </section>
 </main>
-<footer><span>© ULYANA.CLUB — сделано с теплом, смехом и уважением к пицце.</span><span>Осторожно: при нажатии есть сюрприз</span></footer>
+<footer><span>© ULYANA.CLUB — сделано с теплом, смехом и уважением к её характеру.</span><span>Осторожно: при нажатии есть сюрприз</span></footer>
 </div>
 
 <div class="prank-overlay" id="prankOverlay">
   <h2>ПОПАЛАСЬ! 🎉<br>ЗАВТРА В 12:00<br>Я ЗА ТОБОЙ ЗАЙДУ!</h2>
-  <p>Отменить нельзя — календарь уже всё записал 🍕</p>
-  <button class="prank-close" id="prankClose" type="button">ЛАДНО, ЖДУ В 12:00</button>
+  <p>Отменить нельзя — календарь уже всё записал ✨</p>
+  <button class="prank-close" id="prankClose" type="button">ЛАДНО, НАПИШИ ВО СКОЛЬКО ОСВОБОДИШЬСЯ</button>
 </div>
 
 <script>
 (() => {
   const floaters = document.getElementById('floaters');
   if (floaters) {
-    const icons = ['🍕', '✨', '📅', '🧀', '🔥'];
+    const icons = ['✨', '💬', '📅', '🔥', '🍕'];
     for (let i = 0; i < 12; i++) {
       const el = document.createElement('span');
       el.className = 'floater';
@@ -205,11 +263,11 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
   if (calGrid && calVerdict && calReroll) {
     const days = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
     const states = [
-      { label: 'Пицца-смена 🍕', note: 'тесто не ждёт', free: false },
+      { label: 'Смена и дела', note: 'время расписано', free: false },
       { label: 'Вроде выходной… нет', note: 'дёрнули на замену', free: false },
       { label: 'Уборка (50/50)', note: 'пылесос уже включён', free: false },
-      { label: 'Швабра в отпуске', note: 'но всё равно занята', free: false },
-      { label: 'Пятничный ад 🔥', note: 'коробки до потолка', free: false },
+      { label: 'Долгий созвон', note: 'потом разбор историй', free: false },
+      { label: 'Пятничный замес 🔥', note: 'без шансов на паузу', free: false },
       { label: 'Сон без задних ног', note: 'не будить', free: false },
       { label: 'Окно 12:00 ★', note: 'редкий баг матрицы', free: true }
     ];
@@ -224,7 +282,7 @@ footer{padding:35px 0;color:#777789;font-size:12px;display:flex;justify-content:
       }).join('');
       calVerdict.textContent = freeCount
         ? `Найдено окон: ${freeCount}. Срочно бронируй, пока не превратилось в смену.`
-        : 'Свободных окон: 0. Как обычно — пицца, дела и загадочное «посмотрим».';
+        : 'Свободных окон: 0. Как обычно — дела, смена и загадочное «посмотрим».';
     }
     calReroll.addEventListener('click', renderCalendar);
     renderCalendar();
